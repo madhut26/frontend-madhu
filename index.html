@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>3-Tier App</title></head>
+<body>
+  <h2>3-Tier App (Madhu)</h2>
+  <input type="text" id="nameInput" placeholder="Enter name">
+  <button onclick="addUser()">Add User</button>
+  <p id="addStatus"></p>
+  <button onclick="fetchData()">Get Users</button>
+  <pre id="output"></pre>
+<script>
+async function fetchData() {
+  const res = await fetch("/api/data");
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+async function addUser() {
+  const name = document.getElementById("nameInput").value;
+  const res = await fetch("/api/add-user", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ name })
+  });
+  const msg = await res.text();
+  document.getElementById("addStatus").innerText = msg;
+  fetchData();
+}
+</script>
+</body>
+</html>
